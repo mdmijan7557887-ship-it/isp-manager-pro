@@ -1,5 +1,5 @@
 /* Client-side Authentication Gate for Surma Network BD / ISP Manager Pro.
- * Protects both index.html and admin.html from casual browsing without credentials.
+ * Protects admin.html from casual browsing without credentials.
  * NOTE: Because GitHub Pages serves static files publicly, true server-side
  * protection requires private hosting or an edge auth proxy (e.g. Cloudflare Access).
  */
@@ -28,7 +28,7 @@
     bn: {
       title: 'সুরমা নেটওয়ার্ক বিডি',
       subtitle: 'ISP Manager Pro • সুরক্ষিত প্রবেশদ্বার',
-      desc: 'এই ওয়েবসাইটে ব্রাউজ করতে আপনার ইউজার আইডি ও পাসওয়ার্ড দিয়ে লগইন করুন।',
+      desc: 'অ্যাডমিন প্যানেলে প্রবেশ করতে আপনার ইউজার আইডি ও পাসওয়ার্ড দিয়ে লগইন করুন।',
       userLabel: 'ইউজার আইডি',
       userPlaceholder: 'ইউজার আইডি লিখুন',
       passLabel: 'পাসওয়ার্ড',
@@ -76,7 +76,7 @@
     en: {
       title: 'Surma Network BD',
       subtitle: 'ISP Manager Pro • Protected Access',
-      desc: 'Sign in with your User ID and password to browse this website.',
+      desc: 'Sign in with your User ID and password to access the admin panel.',
       userLabel: 'User ID',
       userPlaceholder: 'Enter User ID',
       passLabel: 'Password',
