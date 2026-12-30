@@ -14,7 +14,7 @@
       navPackages: 'প্যাকেজ',
       navCoverage: 'কভারেজ',
       navPortal: 'গ্রাহক পোর্টাল',
-      navNetwork: 'নেটওয়ার্ক',
+      navNetwork: 'সাপোর্ট টিম',
       navContact: 'যোগাযোগ',
       navAdmin: 'অ্যাডমিন প্যানেল',
       navAdminFull: 'অ্যাডমিন প্যানেল (ISP Manager Pro)',
@@ -50,12 +50,10 @@
       lblIssueCat: 'সমস্যার ধরন',
       lblDesc: 'সমস্যার বিবরণ',
       btnSubmitComplaint: 'টিকিট তৈরি করুন',
-      netKicker: 'স্বচ্ছ নেটওয়ার্ক মনিটরিং',
-      netTitle: 'কোর রাউটার স্ট্যাটাস ও সাপোর্ট টিম',
-      netDesc: 'আমাদের MikroTik ব্যাকবোন রাউটারগুলোর লাইভ অবস্থা এবং দায়িত্বপ্রাপ্ত টিম সদস্যদের তালিকা।',
-      openFullMonitor: 'সম্পূর্ণ মনিটরিং দেখুন →',
-      routerCardTitle: 'MikroTik ব্যাকবোন রাউটারসমূহ',
-      teamCardTitle: 'ব্যবস্থাপনা ও টেকনিক্যাল টিম',
+      netKicker: 'সাপোর্ট টিম',
+      netTitle: 'ব্যবস্থাপনা ও টেকনিক্যাল টিম',
+      netDesc: 'আমাদের দায়িত্বপ্রাপ্ত টিম সদস্যদের তালিকা।',
+      teamCardTitle: 'টিম সদস্যদের তালিকা',
       ftrTag: 'ISP Manager Pro • ডেমো ওয়েবসাইট',
       ftrDesc: 'গ্রাহকদের জন্য সহজ সেলফ-সার্ভিস পোর্টাল এবং ISP ব্যবসার জন্য সম্পূর্ণ ২১-মডিউল অ্যাডমিন কন্ট্রোল প্যানেল।',
       ftrContactHead: 'যোগাযোগ',
@@ -82,7 +80,7 @@
       navPackages: 'Packages',
       navCoverage: 'Coverage',
       navPortal: 'Customer Portal',
-      navNetwork: 'Network',
+      navNetwork: 'Support Team',
       navContact: 'Contact',
       navAdmin: 'Admin Panel',
       navAdminFull: 'Admin Panel (ISP Manager Pro)',
@@ -118,12 +116,10 @@
       lblIssueCat: 'Issue Category',
       lblDesc: 'Issue Details',
       btnSubmitComplaint: 'Create Ticket',
-      netKicker: 'Live Network Status',
-      netTitle: 'Core Routers & Support Team',
-      netDesc: 'Operational status of our MikroTik backbone routers and assigned team members.',
-      openFullMonitor: 'Open Full Monitoring →',
-      routerCardTitle: 'MikroTik Backbone Routers',
-      teamCardTitle: 'Operations & Technical Team',
+      netKicker: 'Support Team',
+      netTitle: 'Operations & Technical Team',
+      netDesc: 'Directory of our assigned management and technical support team members.',
+      teamCardTitle: 'Team Members',
       ftrTag: 'ISP Manager Pro • Demo Website',
       ftrDesc: 'Customer self-service portal paired with the complete 21-module ISP management console.',
       ftrContactHead: 'Contact',
@@ -481,37 +477,6 @@
   }
 
   function renderNetworkAndTeam() {
-    const routers = S.routers || [];
-    const onCount = routers.filter(r => r.status === 'Online').length;
-    const badge = $('#routerSummaryBadge');
-    badge.className = `badge ${onCount === routers.length ? 'badge-ok' : 'badge-warn'}`;
-    badge.textContent = L(`${onCount}/${routers.length} অনলাইন`, `${onCount}/${routers.length} Online`);
-
-    $('#routerList').innerHTML = routers.map(r => {
-      const ok = r.status === 'Online';
-      const ramPct = r.ramTot ? Math.round((Number(r.ramUsed || 0) / Number(r.ramTot)) * 100) : 0;
-      return `
-        <div class="router-row">
-          <div class="router-row-top">
-            <div>
-              <strong>${esc(r.name)}</strong>
-              <span style="font-size:12.5px;color:var(--ink-soft);margin-left:8px;" class="mono">${esc(r.model)}</span>
-            </div>
-            <span class="badge ${ok ? 'badge-ok' : 'badge-err'}">${ok ? t('online') : t('offline')}</span>
-          </div>
-          <div class="router-metrics num">
-            <span>CPU: <strong>${esc(r.cpu)}%</strong></span>
-            <span>RAM: <strong>${ramPct}%</strong></span>
-            <span>Rx/Tx: <strong>${esc(r.rx)} / ${esc(r.tx)} Mbps</strong></span>
-            <span>Uptime: <strong>${esc(r.uptime)}</strong></span>
-          </div>
-          <div class="meter" aria-hidden="true">
-            <div class="meter-fill" style="width:${ok ? Math.min(100, r.cpu) : 0}%;${r.cpu > 70 ? 'background:var(--err);' : ''}"></div>
-          </div>
-        </div>
-      `;
-    }).join('');
-
     $('#teamList').innerHTML = (S.roles || []).map(member => `
       <div class="team-row">
         <div class="avatar" aria-hidden="true">${esc((member.name || '?').trim().charAt(0))}</div>
