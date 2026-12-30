@@ -18,6 +18,7 @@
       navContact: 'যোগাযোগ',
       navAdmin: 'অ্যাডমিন প্যানেল',
       navAdminFull: 'অ্যাডমিন প্যানেল (ISP Manager Pro)',
+      navChangePass: 'পাসওয়ার্ড পরিবর্তন',
       navLogout: 'লগআউট',
       heroPkgBtn: 'প্যাকেজ দেখুন',
       heroPortalBtn: 'বিল ও স্ট্যাটাস চেক',
@@ -85,6 +86,7 @@
       navContact: 'Contact',
       navAdmin: 'Admin Panel',
       navAdminFull: 'Admin Panel (ISP Manager Pro)',
+      navChangePass: 'Change Password',
       navLogout: 'Logout',
       heroPkgBtn: 'Explore Packages',
       heroPortalBtn: 'Check Bill & Status',
@@ -698,6 +700,20 @@
       renderAll();
       showToast(L('ডেমো ডেটা পুনরায় সেট করা হয়েছে', 'Demo data restored to defaults'));
     });
+
+    // Change Password buttons
+    const doChangePass = (e) => {
+      if (e) e.preventDefault();
+      const mob = $('#mobileNav');
+      if (mob) mob.classList.remove('open');
+      const mb = $('#mobileMenuBtn');
+      if (mb) mb.setAttribute('aria-expanded', 'false');
+      if (window.ISPAuth && window.ISPAuth.openChangePasswordModal) {
+        window.ISPAuth.openChangePasswordModal();
+      }
+    };
+    if ($('#changePassBtn')) $('#changePassBtn').addEventListener('click', doChangePass);
+    if ($('#mobileChangePassBtn')) $('#mobileChangePassBtn').addEventListener('click', doChangePass);
 
     // Logout buttons
     const doLogout = (e) => {

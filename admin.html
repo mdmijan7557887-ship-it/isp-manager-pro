@@ -1565,6 +1565,9 @@ body,button,input,select,textarea{font-family:'Hind Siliguri',sans-serif}
           <button id="langBtn" class="flex-1 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-semibold text-xs">বাংলা / EN</button>
           <button id="quickLockBtn" title="PIN Lock" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold">Lock</button>
         </div>
+        <button id="authChangePassBtn" type="button" class="w-full py-1.5 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] hover:text-[var(--primary)] font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+          <span>পাসওয়ার্ড পরিবর্তন</span>
+        </button>
         <button id="authLogoutBtn" type="button" class="w-full py-1.5 px-3 rounded-lg border border-[var(--error)]/40 text-[var(--error)] hover:bg-[var(--error)]/10 font-semibold text-xs flex items-center justify-center gap-1.5 transition">
           <span>লগআউট (Logout)</span>
         </button>
@@ -3198,6 +3201,14 @@ body,button,input,select,textarea{font-family:'Hind Siliguri',sans-serif}
             <button class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">সেটিংস সংরক্ষণ</button>
           </form>
           <div class="space-y-4">
+            <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-bold text-sm">ওয়েবসাইট লগইন ও পাসওয়ার্ড পরিবর্তন</h2>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--primary)]/12 text-[var(--primary)]">${window.ISPAuth?.isCustomPassword?.() ? 'কাস্টম' : 'ডিফল্ট'}</span>
+              </div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">এখান থেকেই বর্তমান পাসওয়ার্ড যাচাই করে আপনার ইউজার আইডি ও পাসওয়ার্ড পরিবর্তন করতে পারবেন। সব ডিভাইসে স্থায়ীভাবে বদলাতে সেভ করার পর দেওয়া হ্যাশটি <code>js/auth.js</code>-এ আপডেট করুন।</p>
+              <button type="button" data-act="change-auth-pass" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">ইউজার ও পাসওয়ার্ড পরিবর্তন করুন</button>
+            </div>
             <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)]">
               <h2 class="font-bold text-sm mb-2">Role-Based Access (কর্মচারী ও লগইন ইতিহাস)</h2>
               ${S.roles.map(r=>`<div class="flex justify-between py-1.5 border-b border-[var(--border)] last:border-0"><div><b>${esc(r.name)}</b><div class="text-[var(--muted-foreground)]">${r.email}</div></div><div class="text-right">${badge(r.role)}<div class="text-[var(--muted-foreground)]">${r.lastLogin}</div></div></div>`).join('')}
@@ -5557,6 +5568,7 @@ body,button,input,select,textarea{font-family:'Hind Siliguri',sans-serif}
         S.backups.unshift({label:'Manual Export',size:Math.round(js.length/1024)+' KB',type:'Local',date:nowTS()}); save(); render(); toast('ব্যাকআপ ডাউনলোড হয়েছে!');
       }
       if (act==='reset') { S = D.resetDemo(); render(); toast('ডেমো ডেটা রিসেট হয়েছে!'); }
+      if (act==='change-auth-pass') { if (window.ISPAuth?.openChangePasswordModal) window.ISPAuth.openChangePasswordModal(); }
     }
 
     function getKpiSpec(key) {
@@ -6313,7 +6325,9 @@ body,button,input,select,textarea{font-family:'Hind Siliguri',sans-serif}
     $('#topNewCustBtn').onclick = () => openCustForm();
     $('#alertJumpBtn').onclick = () => { openKpiModal('exp_over'); };
     $('#quickLockBtn').onclick = () => { S.settings.pinEnabled = true; UI.unlocked = false; UI.pinBuf = ''; save(); render(); };
+    if ($('#authChangePassBtn')) $('#authChangePassBtn').onclick = () => { if (window.ISPAuth?.openChangePasswordModal) window.ISPAuth.openChangePasswordModal(); };
     if ($('#authLogoutBtn')) $('#authLogoutBtn').onclick = () => { if (window.ISPAuth) window.ISPAuth.logout(); };
+    window.addEventListener('isp-auth-updated', () => { if (UI.view === 'settings') render(); });
     $('#pinPad').onclick = (e) => {
       const b = e.target.closest('button[data-pin]'); if (!b) return; const k = b.dataset.pin; $('#pinErr').textContent='';
       if (k==='C') UI.pinBuf=''; else if (k==='B') UI.pinBuf=UI.pinBuf.slice(0,-1); else if (UI.pinBuf.length<4) UI.pinBuf+=k;
