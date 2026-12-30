@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>সুরমা নেটওয়ার্ক বিডি — ফাইবার ব্রডব্যান্ড ইন্টারনেট ও গ্রাহক পোর্টাল</title>
+  <meta name="description" content="সুরমা নেটওয়ার্ক বিডি: দ্রুতগতির PPPoE ও Hotspot ফাইবার ব্রডব্যান্ড ইন্টারনেট প্যাকেজ, কভারেজ এলাকা, অনলাইন বিল চেক, নতুন সংযোগ আবেদন এবং ISP Manager Pro অ্যাডমিন প্যানেল।">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b6e63'/><path d='M8 16a11 11 0 0 1 16 0M11.5 19.5a6.5 6.5 0 0 1 9 0' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round'/><circle cx='16' cy='23' r='1.8' fill='%23fff'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="topHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" id="brandLink">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+            <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+            <circle cx="12" cy="20" r="1.2" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" id="hdrBrandName">সুরমা নেটওয়ার্ক বিডি</span>
+          <span class="brand-sub" id="hdrBrandSub">ফাইবার ব্রডব্যান্ড ইন্টারনেট</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="প্রধান নেভিগেশন">
+        <a href="#packages" data-i18n="navPackages">প্যাকেজ</a>
+        <a href="#coverage" data-i18n="navCoverage">কভারেজ</a>
+        <a href="#portal" data-i18n="navPortal">গ্রাহক পোর্টাল</a>
+        <a href="#network" data-i18n="navNetwork">নেটওয়ার্ক</a>
+        <a href="#contact" data-i18n="navContact">যোগাযোগ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="langToggle" aria-label="Switch language">EN</button>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" id="themeIcon">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="admin.html" class="btn btn-primary btn-sm" id="adminPortalBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          <span class="header-admin-label" data-i18n="navAdmin">অ্যাডমিন প্যানেল</span>
+        </a>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="মেনু খুলুন" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="মোবাইল মেনু">
+    <a href="#packages" data-i18n="navPackages">প্যাকেজ</a>
+    <a href="#coverage" data-i18n="navCoverage">কভারেজ</a>
+    <a href="#portal" data-i18n="navPortal">গ্রাহক পোর্টাল</a>
+    <a href="#network" data-i18n="navNetwork">নেটওয়ার্ক</a>
+    <a href="#contact" data-i18n="navContact">যোগাযোগ</a>
+    <a href="admin.html" data-i18n="navAdminFull">অ্যাডমিন প্যানেল (ISP Manager Pro)</a>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow" id="heroEyebrow">সুরমা নেটওয়ার্ক বিডি • সদর ও সংলগ্ন এলাকা</div>
+          <h1 class="hero-title" id="heroTitle">নির্ভরযোগ্য ফাইবার ব্রডব্যান্ড, আপনার বাসা ও অফিসের জন্য</h1>
+          <p class="hero-lead" id="heroLead">
+            স্থিতিশীল EPON ও GPON ফাইবার সংযোগ, ৫০ Mbps পর্যন্ত দ্রুতগতির প্যাকেজ, তাৎক্ষণিক বিল চেক এবং স্থানীয় টেকনিশিয়ান সাপোর্ট — সবকিছু এক জায়গায়।
+          </p>
+          <div class="hero-cta">
+            <a href="#packages" class="btn btn-primary" id="heroPkgCta" data-i18n="heroPkgBtn">প্যাকেজ দেখুন</a>
+            <a href="#portal" class="btn btn-secondary" id="heroPortalCta" data-i18n="heroPortalBtn">বিল ও স্ট্যাটাস চেক</a>
+          </div>
+          <div class="hero-meta" id="heroMeta"></div>
+        </div>
+
+        <figure class="hero-media">
+          <img src="assets/hero.jpg" alt="আধুনিক ফাইবার অপটিক ব্রডব্যান্ড নেটওয়ার্ক ও ডুয়াল-ব্যান্ড রাউটার" loading="eager">
+          <figcaption class="hero-media-cap">
+            <span id="heroCaptionLeft">কোর নেটওয়ার্ক: Core-CCR1009-Main</span>
+            <span class="badge badge-ok" id="heroCaptionStatus">অনলাইন</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Live Network Summary Strip -->
+    <section class="stats-strip" aria-label="নেটওয়ার্ক পরিসংখ্যান">
+      <div class="container">
+        <div class="stats-grid" id="statsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="section section-alt" id="packages">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="pkgKicker">প্যাকেজ ও মূল্য</div>
+            <h2 class="section-title" data-i18n="pkgTitle">আপনার প্রয়োজন অনুযায়ী ইন্টারনেট প্যাকেজ</h2>
+            <p class="section-desc" data-i18n="pkgDesc">বাসা, ব্যবসা ও হটস্পট ব্যবহারকারীদের জন্য স্বচ্ছ মাসিক ও দৈনিক প্যাকেজ।</p>
+          </div>
+          <div class="segmented" role="tablist" aria-label="প্যাকেজ ফিল্টার" id="pkgFilter">
+            <button type="button" class="seg-btn active" data-pkg-filter="All" role="tab" aria-selected="true" data-i18n="filterAll">সব</button>
+            <button type="button" class="seg-btn" data-pkg-filter="PPPoE" role="tab" aria-selected="false">PPPoE</button>
+            <button type="button" class="seg-btn" data-pkg-filter="Hotspot" role="tab" aria-selected="false">Hotspot</button>
+          </div>
+        </div>
+        <div class="pkg-grid" id="pkgGrid"></div>
+      </div>
+    </section>
+
+    <!-- Coverage / OLT Nodes Section -->
+    <section class="section" id="coverage">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="covKicker">ফাইবার কভারেজ</div>
+            <h2 class="section-title" data-i18n="covTitle">সক্রিয় OLT পপ ও কভারেজ এলাকা</h2>
+            <p class="section-desc" data-i18n="covDesc">আমাদের প্রতিটি POP স্টেশন ও আপলিংক ফাইবার রুটের রিয়েল-টাইম অবস্থা নিচে দেখুন।</p>
+          </div>
+        </div>
+        <div id="oltNotice"></div>
+        <div class="olt-grid" id="oltGrid"></div>
+      </div>
+    </section>
+
+    <!-- Customer Self-Service Portal -->
+    <section class="section section-alt" id="portal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="portalKicker">সেলফ-সার্ভিস পোর্টাল</div>
+            <h2 class="section-title" data-i18n="portalTitle">বিল চেক, নতুন সংযোগ ও সাপোর্ট টিকিট</h2>
+            <p class="section-desc" data-i18n="portalDesc">এখান থেকে করা প্রতিটি আবেদন ও অভিযোগ সরাসরি অ্যাডমিন প্যানেলের (ISP Manager Pro) ডেটাবেজে যুক্ত হয়।</p>
+          </div>
+        </div>
+
+        <div class="portal-shell">
+          <div class="portal-tabs" role="tablist" aria-label="পোর্টাল সেবা">
+            <button type="button" class="portal-tab active" data-ptab="lookup" id="tabLookup" role="tab" aria-selected="true" data-i18n="tabLookup">বিল ও স্ট্যাটাস চেক</button>
+            <button type="button" class="portal-tab" data-ptab="order" id="tabOrder" role="tab" aria-selected="false" data-i18n="tabOrder">নতুন সংযোগের আবেদন</button>
+            <button type="button" class="portal-tab" data-ptab="complaint" id="tabComplaint" role="tab" aria-selected="false" data-i18n="tabComplaint">অভিযোগ / সাপোর্ট</button>
+          </div>
+
+          <div class="portal-body">
+            <!-- Lookup Pane -->
+            <div id="paneLookup" role="tabpanel" aria-labelledby="tabLookup">
+              <form class="lookup-form" id="lookupForm">
+                <label for="lookupInput" class="sr-only">গ্রাহক আইডি বা মোবাইল নম্বর</label>
+                <input type="text" id="lookupInput" class="input" placeholder="গ্রাহক আইডি (যেমন: ISP-1001), ইউজারনেম বা মোবাইল নম্বর দিন">
+                <button type="submit" class="btn btn-primary" id="lookupSubmitBtn" data-i18n="btnSearch">খুঁজুন</button>
+              </form>
+              <div class="quick-chips">
+                <span data-i18n="demoIds">ডেমো আইডি:</span>
+                <button type="button" class="chip" data-demo-id="ISP-1001">ISP-1001</button>
+                <button type="button" class="chip" data-demo-id="ISP-1002" data-i18n="chip1002">ISP-1002 (আংশিক বকেয়া)</button>
+                <button type="button" class="chip" data-demo-id="ISP-1005" data-i18n="chip1005">ISP-1005 (সাসপেন্ড)</button>
+                <button type="button" class="chip" data-demo-id="ISP-1004" data-i18n="chip1004">ISP-1004 (কর্পোরেট)</button>
+              </div>
+              <div id="lookupResult"></div>
+            </div>
+
+            <!-- Order Pane -->
+            <div id="paneOrder" hidden role="tabpanel" aria-labelledby="tabOrder">
+              <form class="form-grid" id="orderForm">
+                <div class="field">
+                  <label for="ordName" data-i18n="lblName">পূর্ণ নাম</label>
+                  <input type="text" id="ordName" class="input" required placeholder="যেমন: মো. সাদিকুল ইসলাম">
+                </div>
+                <div class="field">
+                  <label for="ordMobile" data-i18n="lblMobile">মোবাইল নম্বর</label>
+                  <input type="tel" id="ordMobile" class="input" required placeholder="01XXXXXXXXX">
+                </div>
+                <div class="field">
+                  <label for="ordPkg" data-i18n="lblPackage">পছন্দের প্যাকেজ</label>
+                  <select id="ordPkg" class="select" required></select>
+                </div>
+                <div class="field">
+                  <label for="ordArea" data-i18n="lblArea">এলাকা / OLT জোন</label>
+                  <select id="ordArea" class="select" required></select>
+                </div>
+                <div class="field full">
+                  <label for="ordAddr" data-i18n="lblAddress">বিস্তারিত ঠিকানা</label>
+                  <textarea id="ordAddr" class="textarea" required placeholder="বাড়ি/দোকান নম্বর, রোড, ল্যান্ডমার্ক"></textarea>
+                </div>
+                <div class="field full">
+                  <div>
+                    <button type="submit" class="btn btn-primary" id="ordSubmitBtn" data-i18n="btnSubmitOrder">আবেদন জমা দিন</button>
+                  </div>
+                </div>
+              </form>
+              <div id="orderFeedback"></div>
+            </div>
+
+            <!-- Complaint Pane -->
+            <div id="paneComplaint" hidden role="tabpanel" aria-labelledby="tabComplaint">
+              <form class="form-grid" id="complaintForm">
+                <div class="field">
+                  <label for="cmpCust" data-i18n="lblCustId">গ্রাহক আইডি বা মোবাইল নম্বর</label>
+                  <input type="text" id="cmpCust" class="input" required placeholder="ISP-1001 বা 017XXXXXXXX">
+                </div>
+                <div class="field">
+                  <label for="cmpCat" data-i18n="lblIssueCat">সমস্যার ধরন</label>
+                  <select id="cmpCat" class="select">
+                    <option value="No Internet / LOS">ইন্টারনেট নেই / ONU লাল লাইট (LOS)</option>
+                    <option value="Slow Speed">ইন্টারনেট ধীরগতি (Slow Speed)</option>
+                    <option value="Wi-Fi Setup">Wi-Fi পাসওয়ার্ড বা রাউটার সেটআপ</option>
+                    <option value="Billing Inquiry">বিল বা পেমেন্ট সংক্রান্ত</option>
+                    <option value="Cable Repair">ফাইবার ক্যাবল মেরামত</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="cmpDesc" data-i18n="lblDesc">সমস্যার বিবরণ</label>
+                  <textarea id="cmpDesc" class="textarea" required placeholder="কখন থেকে সমস্যা হচ্ছে বা কোন লাইট জ্বলছে তা লিখুন"></textarea>
+                </div>
+                <div class="field full">
+                  <div>
+                    <button type="submit" class="btn btn-primary" id="cmpSubmitBtn" data-i18n="btnSubmitComplaint">টিকিট তৈরি করুন</button>
+                  </div>
+                </div>
+              </form>
+              <div id="complaintFeedback"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Network & Support Team -->
+    <section class="section" id="network">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="netKicker">স্বচ্ছ নেটওয়ার্ক মনিটরিং</div>
+            <h2 class="section-title" data-i18n="netTitle">কোর রাউটার স্ট্যাটাস ও সাপোর্ট টিম</h2>
+            <p class="section-desc" data-i18n="netDesc">আমাদের MikroTik ব্যাকবোন রাউটারগুলোর লাইভ অবস্থা এবং দায়িত্বপ্রাপ্ত টিম সদস্যদের তালিকা।</p>
+          </div>
+          <a href="admin.html" class="btn btn-secondary btn-sm" data-i18n="openFullMonitor">সম্পূর্ণ মনিটরিং দেখুন →</a>
+        </div>
+
+        <div class="split-grid">
+          <div class="panel-card">
+            <div class="panel-card-head">
+              <h3 class="panel-card-title" data-i18n="routerCardTitle">MikroTik ব্যাকবোন রাউটারসমূহ</h3>
+              <span class="badge badge-ok" id="routerSummaryBadge">—</span>
+            </div>
+            <div id="routerList"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-card-head">
+              <h3 class="panel-card-title" data-i18n="teamCardTitle">ব্যবস্থাপনা ও টেকনিক্যাল টিম</h3>
+            </div>
+            <div id="teamList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom: 12px;">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                <circle cx="12" cy="20" r="1.2" fill="currentColor" stroke="none"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name" id="ftrBrandName">সুরমা নেটওয়ার্ক বিডি</span>
+              <span class="brand-sub" data-i18n="ftrTag">ISP Manager Pro • ডেমো ওয়েবসাইট</span>
+            </span>
+          </div>
+          <p style="margin: 0; font-size: 14px; color: var(--ink-muted); max-width: 38ch;" data-i18n="ftrDesc">
+            গ্রাহকদের জন্য সহজ সেলফ-সার্ভিস পোর্টাল এবং ISP ব্যবসার জন্য সম্পূর্ণ ২১-মডিউল অ্যাডমিন কন্ট্রোল প্যানেল।
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading" data-i18n="ftrContactHead">যোগাযোগ</h4>
+          <ul class="footer-list" id="footerContact"></ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading" data-i18n="ftrLinksHead">দ্রুত লিংক</h4>
+          <ul class="footer-list">
+            <li><a href="#packages" data-i18n="navPackages">প্যাকেজ</a></li>
+            <li><a href="#coverage" data-i18n="navCoverage">কভারেজ</a></li>
+            <li><a href="#portal" data-i18n="navPortal">গ্রাহক পোর্টাল</a></li>
+            <li><a href="admin.html" data-i18n="navAdminFull">অ্যাডমিন প্যানেল (ISP Manager Pro)</a></li>
+            <li><button type="button" id="resetDemoBtn" style="background:none;border:none;padding:0;color:var(--ink-muted);text-decoration:underline;font-size:13.5px;" data-i18n="btnResetDemo">ডেমো ডেটা রিসেট করুন</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span id="ftrCopy">© ২০২৬ সুরমা নেটওয়ার্ক বিডি</span>
+        <span data-i18n="ftrAdminHint">অ্যাডমিন প্যানেল ডিফল্ট PIN: 1234</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
