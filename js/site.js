@@ -18,8 +18,6 @@
       navContact: 'যোগাযোগ',
       navAdmin: 'অ্যাডমিন প্যানেল',
       navAdminFull: 'অ্যাডমিন প্যানেল (ISP Manager Pro)',
-      navChangePass: 'পাসওয়ার্ড পরিবর্তন',
-      navLogout: 'লগআউট',
       heroPkgBtn: 'প্যাকেজ দেখুন',
       heroPortalBtn: 'বিল ও স্ট্যাটাস চেক',
       pkgKicker: 'প্যাকেজ ও মূল্য',
@@ -59,7 +57,7 @@
       ftrContactHead: 'যোগাযোগ',
       ftrLinksHead: 'দ্রুত লিংক',
       btnResetDemo: 'ডেমো ডেটা রিসেট করুন',
-      ftrAdminHint: 'সুরক্ষিত পোর্টাল • লগইন আবশ্যক',
+      ftrAdminHint: 'গ্রাহকদের জন্য উন্মুক্ত • অ্যাডমিন প্যানেল লগইন-সুরক্ষিত',
       orderNow: 'সংযোগ নিন',
       popular: 'জনপ্রিয়',
       online: 'অনলাইন',
@@ -84,8 +82,6 @@
       navContact: 'Contact',
       navAdmin: 'Admin Panel',
       navAdminFull: 'Admin Panel (ISP Manager Pro)',
-      navChangePass: 'Change Password',
-      navLogout: 'Logout',
       heroPkgBtn: 'Explore Packages',
       heroPortalBtn: 'Check Bill & Status',
       pkgKicker: 'Plans & Pricing',
@@ -125,7 +121,7 @@
       ftrContactHead: 'Contact',
       ftrLinksHead: 'Quick Links',
       btnResetDemo: 'Reset Demo Data',
-      ftrAdminHint: 'Protected Portal • Login Required',
+      ftrAdminHint: 'Open to customers • Admin panel login-protected',
       orderNow: 'Order Connection',
       popular: 'Popular',
       online: 'Online',
@@ -665,32 +661,6 @@
       renderAll();
       showToast(L('ডেমো ডেটা পুনরায় সেট করা হয়েছে', 'Demo data restored to defaults'));
     });
-
-    // Change Password buttons
-    const doChangePass = (e) => {
-      if (e) e.preventDefault();
-      const mob = $('#mobileNav');
-      if (mob) mob.classList.remove('open');
-      const mb = $('#mobileMenuBtn');
-      if (mb) mb.setAttribute('aria-expanded', 'false');
-      if (window.ISPAuth && window.ISPAuth.openChangePasswordModal) {
-        window.ISPAuth.openChangePasswordModal();
-      }
-    };
-    if ($('#changePassBtn')) $('#changePassBtn').addEventListener('click', doChangePass);
-    if ($('#mobileChangePassBtn')) $('#mobileChangePassBtn').addEventListener('click', doChangePass);
-
-    // Logout buttons
-    const doLogout = (e) => {
-      if (e) e.preventDefault();
-      if (window.ISPAuth) window.ISPAuth.logout();
-      const mob = $('#mobileNav');
-      if (mob) mob.classList.remove('open');
-      const mb = $('#mobileMenuBtn');
-      if (mb) mb.setAttribute('aria-expanded', 'false');
-    };
-    if ($('#logoutBtn')) $('#logoutBtn').addEventListener('click', doLogout);
-    if ($('#mobileLogoutBtn')) $('#mobileLogoutBtn').addEventListener('click', doLogout);
 
     // Cross-tab sync when admin.html updates localStorage
     window.addEventListener('storage', (e) => {
