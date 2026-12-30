@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/auth.js"></script>
 </head>
 <body>
   <header class="site-header" id="topHeader">
@@ -53,6 +54,13 @@
           </svg>
           <span class="header-admin-label" data-i18n="navAdmin">অ্যাডমিন প্যানেল</span>
         </a>
+        <button type="button" class="icon-btn" id="logoutBtn" aria-label="লগআউট" title="লগআউট">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+        </button>
         <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="মেনু খুলুন" aria-expanded="false">☰</button>
       </div>
     </div>
@@ -65,6 +73,7 @@
     <a href="#network" data-i18n="navNetwork">নেটওয়ার্ক</a>
     <a href="#contact" data-i18n="navContact">যোগাযোগ</a>
     <a href="admin.html" data-i18n="navAdminFull">অ্যাডমিন প্যানেল (ISP Manager Pro)</a>
+    <a href="#logout" id="mobileLogoutBtn" data-i18n="navLogout">লগআউট</a>
   </nav>
 
   <main>
@@ -311,7 +320,7 @@
 
       <div class="footer-bottom">
         <span id="ftrCopy">© ২০২৬ সুরমা নেটওয়ার্ক বিডি</span>
-        <span data-i18n="ftrAdminHint">অ্যাডমিন প্যানেল ডিফল্ট PIN: 1234</span>
+        <span data-i18n="ftrAdminHint">সুরক্ষিত পোর্টাল • লগইন আবশ্যক</span>
       </div>
     </div>
   </footer>
